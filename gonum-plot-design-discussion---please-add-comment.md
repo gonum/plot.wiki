@@ -9,4 +9,5 @@ Brendan Tracey: In the current design, I do not like that the font sizings, line
 
 # Wishes for future design
 Brendan Tracey: I would like to see heat maps and possibly contour maps. 
+
 Brendan Tracey: It would be nice to see some "convenience functions" like SimplePlot(x,y []float64, name string, withLine bool), which creates a scatter plot with or without the points connected. If you don't need the power of Plotinum, it's a lot of lines of code to just quickly plot something.  
