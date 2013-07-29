@@ -13,7 +13,7 @@ Vg is a vector graphics drawing package.  It allows one to create vector graphic
 
 In addition, it would be very nice to have an OpenGL driver for vg.  See [issue 110](https://code.google.com/p/plotinum/issues/detail?id=110) and the Tools section below.
 
-We may also want to add support for embedding images into canvases.  Currently, all output formats support raster images, it would simply be a matter of adding this functionality to the drivers.  We should not add it to the vg.Canvas interface, however, as it may require a significant amount of effort for some driver types, and we want it to be very easy to implement vg.Canvas.
+We may also want to add support for embedding images into canvases.  Currently, all output formats support raster images, it would simply be a matter of adding this functionality to the drivers.  We should not add it to the vg.Canvas interface, however, as it may require a significant amount of effort for some driver types, and we want it to be very easy to implement vg.Canvas.  Also, if the functionality is not added to vg.Canvas, then the change would be reverse-compatible, so we can do it at a later time.
 
 ## Fonts
 
