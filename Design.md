@@ -89,6 +89,8 @@ While I realize that other types of plots may be fairly heavily used by some gon
 
 Currently, Plotinum's plotter types hold a copy of the data used to create the plotter.  This was a deliberate choice.  If a references were used instead, the user could change the data after creating a plotter and this would put the plotter in an inconsistent state, which may be very difficult to debug.  Instead, we elected the safer choice, so that a user can change their XYs or Values after making a plotter and the plotter would be unaffected.  The copy shouldn't cause performance issues, because if the user wants to plot so much data that copying it would be problematic then they should probably summarize the data instead.  Even so, we may want to reconsider the data copying, as it has been suggested that using a reference instead of copying could provide more flexibility.  [Insert Dan's idea here, because I don't understand it yet.]
 
+Plotters that use a single value accept data via the Valuer interface.  That is a horrible name, so we may want to rethink it.  Additionally, there was some talk about a gonum/floats package; maybe we can make the interface used here compatible with the floats package if it is still in the works.
+
 # Plotutil
 
 Plotutil is a package that makes creating some simple and very common types of plots easier.  It is quite high-level, and allows for run-time type errors in order to provide more convenience.  All other packages are (should be) compile-time type safe.
