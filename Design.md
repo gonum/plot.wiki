@@ -93,7 +93,7 @@ Currently, Plotinum's plotter types hold a copy of the data used to create the p
 
 Plotutil is a package that makes creating some simple and very common types of plots easier.  It is quite high-level, and allows for run-time type errors in order to provide more convenience.  All other packages are (should be) compile-time type safe.
 
-I am not sure if anyone actually uses this package, and I haven't gotten any feedback on it, so I am not sure if or how it may be changed.  It could be expanded, or maybe we could just remove it.  Certainly we don't need it until after the rest of the package has stabilized.
+I am not sure if anyone actually uses this package, and I haven't gotten any feedback on it, so I am not sure if or how it may be changed.
 
 # Tools
 
