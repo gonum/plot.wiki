@@ -63,6 +63,8 @@ How do we handle Z axes?  For now, I propose that we don't.
 
 Plot.Save is the most common way to save a plot to a file.  Currently it accepts the plot size in inches.  This was poorly thought out; the size should be specified with vg.Length.  Additionally, we may want to move the Plot.Save function to the plotutil, as it does a form of run-time checking in that it looks at the file extension to determine which vg.Canvas should be used to save the plot.  I consider this a high-level utility, and the plot package should just contain the more-run-time-safe Plot.Draw function.  If the plotutil package is expanded and becomes more useful, then the extra import required to get the Save function shouldn't be a problem; users will want to import plotutil anyway.
 
+An alternative to moving Plot.Save into plotutils would be to change it so that it doesn't rely on file extensions.
+
 Plot.New returns an error value if the default font fails to load.  But, there's nothing a user can do to handle this error.  Instead, it should just panic.
 
 ## Panels
