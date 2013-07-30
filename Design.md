@@ -67,6 +67,10 @@ An alternative to moving Plot.Save into plotutils would be to change it so that 
 
 Plot.New returns an error value if the default font fails to load.  But, there's nothing a user can do to handle this error.  Instead, it should just panic.
 
+### Gob encode-ability
+
+It would be nice if plots could be encoded with encoding/gob.  Currently, they can't because Plot.Axis.Tick.Marker is a function.  If we make this an interface instead then I think that plots would be gob encode-able.
+
 ## Panels
 
 Panels are not currently a component of the plot package, but perhaps they should be.  Panels can be used to generalize some of the desired functionality of Axes and Legends.  Adding a panel to a plot reserves a rectangular section of the plot, and when the plot is drawn the panel's Draw method is called to draw its contents.  A legend, for example, could simply be a panel that is added to the plot.  A legend panel could be added inside the data area or to the side of the plot outside of the data area.  Likewise, axes could be added as panels.  So could the plot title.  Clearly this needs more thought.
