@@ -93,6 +93,10 @@ Currently, Plotinum's plotter types hold a copy of the data used to create the p
 
 Plotters that use a single value accept data via the Valuer interface.  That is a horrible name, so we may want to rethink it.  Additionally, there was some talk about a gonum/floats package; maybe we can make the interface used here compatible with the floats package if it is still in the works.
 
+## Labels
+
+Labels are a very important feature of plots, and they are woefully underused.  This is likely because it is difficult for machines to determine good label placement.  Older, hand-drawn plots often make wonderful use of labels (consider the plots by Tukey in his book Exploratory Data Analysis).  Ideally, gonum/plot would have very good support for labels, making it so easy to add nice labels to plots that everyone is compelled to do so.  Supposedly one can use simulated annealing to find good label placements (close to the point that is being labelled, but without overlapping other aspects of the plot).  I suspect that the GlyphBoxer interface can be helpful here, as it can be used to determine if labels are colliding with other plot features.  This needs more thought.
+
 # Plotutil
 
 Plotutil is a package that makes creating some simple and very common types of plots easier.  It is quite high-level, and allows for run-time type errors in order to provide more convenience.  All other packages are (should be) compile-time type safe.
@@ -106,6 +110,10 @@ Once gonum/plot is stabilized, there are some tools that we should create.
 ## Interactive visualizer
 
 Many people have requested an interactive front-end for Plotinum.  Such a tool would allow one to view their plot(s) in an interactive window.  There is a (very rough) prototype of this idea [here](https://code.google.com/p/eaburns/source/browse/showplot/main.go) (go get code.google.com/p/eaburns/showplot).  The problem with this prototype is that it is rather slow.  Profiling it showed that it spends a lot of time rendering the plot in software with draw2d.  A faster/better method would be to create an OpenGL driver for vg so that rendering could be done in hardware.
+
+The tool will likely be in the form of a library with a function that can visualize a plot: `showplot.Show(p)`.  The visualizer would then modify the plot's axis ranges as the user zooms and translates around.  Additionally there could be support for changing stylistic aspects of the plot (though this could probably be deferred until a later version of the tool).
+
+Such a tool should also support exogenous changes to the plot, so that the user can see their plot update in real-time as, e.g., new samples arrive from a senors or as new iterations of a learning algorithm are performed.
 
 # Relative sizes
 
