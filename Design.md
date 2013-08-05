@@ -93,7 +93,9 @@ Plotinum was designed to allow users to (hopefully easily) create their own plot
 
 While I realize that other types of plots may be fairly heavily used by some gonum devs (scatter plot with colored glyphs to show a 3rd data dimension), I think that these should be hosted separately.  We can make a wiki page pointing to common 3rd party plotter packages.
 
-Currently, Plotinum's plotter types hold a copy of the data used to create the plotter.  This was a deliberate choice.  If a references were used instead, the user could change the data after creating a plotter and this would put the plotter in an inconsistent state, which may be very difficult to debug.  Instead, we elected the safer choice, so that a user can change their XYs or Values after making a plotter and the plotter would be unaffected.  The copy shouldn't cause performance issues, because if the user wants to plot so much data that copying it would be problematic then they should probably summarize the data instead.  Even so, we may want to reconsider the data copying, as it has been suggested that using a reference instead of copying could provide more flexibility.  [Insert Dan's idea here, because I don't understand it yet.]
+Currently, Plotinum's plotter types hold a copy of the data used to create the plotter.  This was a deliberate choice.  If a references were used instead, the user could change the data after creating a plotter and this would put the plotter in an inconsistent state, which may be very difficult to debug.  Instead, we elected the safer choice, so that a user can change their XYs or Values after making a plotter and the plotter would be unaffected.  The copy shouldn't cause performance issues, because if the user wants to plot so much data that copying it would be problematic then they should probably summarize the data instead.  Even so, we may want to reconsider the data copying, as it has been suggested that using a reference instead of copying could provide more flexibility.
+
+An argument against copying is that the data interfaces can also contain styling information, however, this would break the decoupling of data and style.  One would need to pre-compute style information for their data *before* creating a plotter, instead of letting the plotter computer the style.
 
 Plotters that use a single value accept data via the Valuer interface.  That is a horrible name, so we may want to rethink it.  Additionally, there was some talk about a gonum/floats package; maybe we can make the interface used here compatible with the floats package if it is still in the works.
 
@@ -117,7 +119,14 @@ Many people have requested an interactive front-end for Plotinum.  Such a tool w
 
 The tool will likely be in the form of a library with a function that can visualize a plot: `showplot.Show(p)`.  The visualizer would then modify the plot's axis ranges as the user zooms and translates around.  Additionally there could be support for changing stylistic aspects of the plot (though this could probably be deferred until a later version of the tool).
 
-Such a tool should also support exogenous changes to the plot, so that the user can see their plot update in real-time as, e.g., new samples arrive from a senors or as new iterations of a learning algorithm are performed.
+Such a tool may also support:
+ * Ability to scroll left, right, zoom in and zoom out of the window.
+ * Ability to set up several chart windows on the same page and then link their X axes linked, so as you scroll in one window the other windows scroll as well
+ * A cross hair.
+ * Ability to add a translucent selector object to a window. This allows you to do Google finance like interactive charts. You can have a bottom window which shows the entire time series data and you can move the selector around and the other windows adjust accordingly. 
+ * Add a selector to other windows that can launch other charting windows or scripts. This allows you to select a region of the chart and launch a completely new chart window. 
+ * The ability to draw objects on the chart. Circles, arrows, etc.
+ * Exogenous changes to the plot, so that the user can see their plot update in real-time as, e.g., new samples arrive from a senors or as new iterations of a learning algorithm are performed.
 
 # Relative sizes
 
