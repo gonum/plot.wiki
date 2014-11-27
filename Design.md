@@ -9,7 +9,7 @@ Vg is a vector graphics drawing package.  It allows one to create vector graphic
  * Change vg.Length to use constants for unit conversion as in Go's standard time packge, e.g., 5*vg.Inch instead of vg.Inches(5).
  * Better handling of negative Length values (see [issue 116](https://code.google.com/p/plotinum/issues/detail?id=116)).
  * Vgpdf (the PDF driver) doesn't automatically connect discontinuous paths, other drivers do (see [issue 128](https://code.google.com/p/plotinum/issues/detail?id=128)).
- * There are no tests!  Dan has some ideas for this.  See the discussion [here](https://groups.google.com/d/topic/plotinum-discuss/1QdyF_8PBww/discussion).
+ * There are no tests!  Dan has some ideas for this.  See the discussion [here](https://groups.google.com/d/topic/plotinum-discuss/1QdyF_8PBww/discussion) and example code [there](https://code.google.com/p/biogo/source/browse/rings/vgtest_test.go?repo=graphics).
 
 In addition, it would be very nice to have an OpenGL driver for vg.  See [issue 110](https://code.google.com/p/plotinum/issues/detail?id=110) and the Tools section below.
 
