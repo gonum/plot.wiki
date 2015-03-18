@@ -1,3 +1,7 @@
+_This page may be out of date. It describes design changes considered when moving Plotinum to gonum/plot. Some of these changes have already been made, some are in progress, some are planned for the future, and some may never happen at all. Enjoy!_
+
+# Introduction
+
 [Plotinum](https://code.google.com/p/plotinum) is a plotting and charting API for Go.  Currently, Plotinum is maintained mostly by a single developer, and progress is rather slow.  The goal of this project is to move Plotinum over to the gonum community.  This has at least three benefits: 1) the community has more programmers, and can help develop it more quickly; 2) design decisions can be made by more than a single, rather stubborn, dictator; and 3) the move gives a rare chance to make reverse-incompatible API changes.  The purpose of this page is two-fold.  First, it gives some background on how Plotinum is currently designed, so that those who are not familiar with the internals have some context. Second, it serves to document the design decisions for the new gonum/plot package.  **Discussion about this document should take place on the gonum-dev Google group.**
 
 Currently Plotinum is divided into four packages: vg, plot, plotter, and plotutil.  In the following sections, we describe the current state of, problems with, and things that should change (or should not change) in each package.  Then we discuss some possible tools that could be created using gonum/plot, and other issues that are not specific to any package.
