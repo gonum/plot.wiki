@@ -788,4 +788,4 @@ func randomTriples(n int) plotter.XYZs {
 }
 ```
 
-Also see the [CreatingCustomPlotters](CreatingCustomPlotters.md) page for details on how the Bubbles plotter was implemented.
+Also see the [Creating Custom Plotters](/gonum/plot/wiki/Creating-Custom-Plotters:-A-tutorial-on-creating-custom-Plotters) page for details on how the Bubbles plotter was implemented.
