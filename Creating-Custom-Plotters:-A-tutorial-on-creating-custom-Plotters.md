@@ -8,7 +8,7 @@ Bubble plots are similar to scatter plots, plots of points on an x, y plane, how
 
 Here's an example:
 
-![https://plotinum.googlecode.com/files/bubble.png](https://plotinum.googlecode.com/files/bubble.png)
+![bubble.png](/gonum/plot/wiki/images/bubble.png)
 
 ## Data Format
 
@@ -216,7 +216,7 @@ func randomTriples(n int) XYZs {
 ```
 And it looks like this:
 
-![https://plotinum.googlecode.com/files/bubble1.png](https://plotinum.googlecode.com/files/bubble1.png)
+![bubble1.png](/gonum/plot/wiki/images/bubble1.png)
 
 Pretty good.  The bubbles get bigger as we move in the positive direction along the x axis, and this is what we expect because the z values are equal to the x values.
 
@@ -259,7 +259,7 @@ Now, we can remove the following lines from our example:
 
 And the resulting plot looks like this:
 
-![https://plotinum.googlecode.com/files/bubble2.png](https://plotinum.googlecode.com/files/bubble2.png)
+![bubble2.png](/gonum/plot/wiki/images/bubble2.png)
 
 ## The GlyphBoxer Interface
 
@@ -309,6 +309,6 @@ p.Add(NewGlyphBoxes())
 
 Here is what we end up with:
 
-![https://plotinum.googlecode.com/files/bubble3.png](https://plotinum.googlecode.com/files/bubble3.png)
+![bubble3.png](/gonum/plot/wiki/images/bubble3.png)
 
 Notice that the plot has been padded to accommodate for the bubble glyphs, and each bubble is correctly bounded by a glyph box, drawn via the special `GlyphBoxes` plotter.  The `GlyphBoxes` plotter can now be removed, and we end up with our final plot, shown at the beginning of this tutorial!
