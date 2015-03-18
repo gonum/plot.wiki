@@ -4,7 +4,7 @@
 
 If the default style (color, dashes, and glyph shapes) work for you then the plotutil package makes creating line and points plots very easy:
 
-![https://plotinum.googlecode.com/files/points_simple2.png](https://plotinum.googlecode.com/files/points_simple2.png)
+![points_simple2.png](/gonum/plot/wiki/images/points_simple2.png)
 ```
 package main
 
@@ -61,7 +61,7 @@ func randomPoints(n int) plotter.XYs {
 
 If you need more fine-grained control it is available too:
 
-![https://plotinum.googlecode.com/files/points_1.png](https://plotinum.googlecode.com/files/points_1.png)
+![points_1.png](/gonum/plot/wiki/images/points_1.png)
 ```
 package main
 
@@ -151,7 +151,7 @@ func randomPoints(n int) plotter.XYs {
 
 You can override the Axis.Tick.Marker function to make your own custom tick marks.  Some people like commas separating the place values of numbers:
 
-![https://plotinum.googlecode.com/files/points_commas.png](https://plotinum.googlecode.com/files/points_commas.png)
+![points_commas.png](/gonum/plot/wiki/images/points_commas.png)
 
 ```
 package main
@@ -243,7 +243,7 @@ func addCommas(s string) string {
 
 ## Points with error bars
 
-![https://plotinum.googlecode.com/files/errpoints2.png](https://plotinum.googlecode.com/files/errpoints2.png)
+![errpoints2.png](/gonum/plot/wiki/images/errpoints2.png)
 
 ```
 package main
@@ -302,7 +302,7 @@ func main() {
 
 # Bar Charts
 
-![https://plotinum.googlecode.com/files/barchart3.png](https://plotinum.googlecode.com/files/barchart3.png)
+![barchart3.png](/gonum/plot/wiki/images/barchart3.png)
 
 ```
 package main
@@ -366,7 +366,7 @@ func main() {
 
 # Functions
 
-![https://plotinum.googlecode.com/files/functions.png](https://plotinum.googlecode.com/files/functions.png)
+![functions.png](/gonum/plot/wiki/images/functions.png)
 ```
 package main
 
@@ -430,7 +430,7 @@ func main() {
 
 # Histograms
 
-![https://plotinum.googlecode.com/files/hist.png](https://plotinum.googlecode.com/files/hist.png)
+![hist.png](/gonum/plot/wiki/images/hist.png)
 ```
 package main
 
@@ -498,7 +498,7 @@ func stdNorm(x float64) float64 {
 
 ## Vertical
 
-![https://plotinum.googlecode.com/files/boxplot.png](https://plotinum.googlecode.com/files/boxplot.png)
+![boxplot.png](/gonum/plot/wiki/images/boxplot.png)
 ```
 package main
 
@@ -610,7 +610,7 @@ func main() {
 
 ## Horizontal
 
-![https://plotinum.googlecode.com/files/boxplot-horiz.png](https://plotinum.googlecode.com/files/boxplot-horiz.png)
+![boxplot-horiz.png](/gonum/plot/wiki/images/boxplot-horiz.png)
 ```
 package main
 
@@ -673,7 +673,7 @@ func main() {
 
 ## Quartile Plots
 
-![https://plotinum.googlecode.com/files/quartile.png](https://plotinum.googlecode.com/files/quartile.png)
+![quartile.png](/gonum/plot/wiki/images/quartile.png)
 ```
 package main
 
@@ -733,7 +733,7 @@ func main() {
 
 # Bubble Plots
 
-![https://plotinum.googlecode.com/files/bubble.png](https://plotinum.googlecode.com/files/bubble.png)
+![bubble.png](/gonum/plot/wiki/images/bubble.png)
 ```
 package main
 
