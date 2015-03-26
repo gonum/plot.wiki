@@ -193,7 +193,7 @@ func Test_bubbles(t *testing.T) {
 	p.Y.Min = 0
 	p.Y.Max = 25
 
-	if err := p.Save(4, 4, "bubble.png"); err != nil {
+	if err := p.Save(4*vg.Inch, 4*vg.Inch, "bubble.png"); err != nil {
 		panic(err)
 	}
 }
