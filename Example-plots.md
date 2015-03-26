@@ -37,7 +37,7 @@ func main() {
 	}
 
 	// Save the plot to a PNG file.
-	if err := p.Save(4, 4, "points.png"); err != nil {
+	if err := p.Save(4*vg.Inch, 4*vg.Inch, "points.png"); err != nil {
 		panic(err)
 	}
 }
@@ -127,7 +127,7 @@ func main() {
 	p.Legend.Add("line points", lpLine, lpPoints)
 
 	// Save the plot to a PNG file.
-	if err := p.Save(4, 4, "points.png"); err != nil {
+	if err := p.Save(4*vg.Inch, 4*vg.Inch, "points.png"); err != nil {
 		panic(err)
 	}
 }
@@ -188,7 +188,7 @@ func main() {
 	}
 
 	// Save the plot to a PNG file.
-	if err := p.Save(4, 4, "points_commas.png"); err != nil {
+	if err := p.Save(4*vg.Inch, 4*vg.Inch, "points_commas.png"); err != nil {
 		panic(err)
 	}
 }
@@ -296,7 +296,7 @@ func main() {
 	// Add the points that are summarized by the error points.
 	plotutil.AddScatters(plt, pts[0], pts[1], pts[2], pts[3], pts[4])
 
-	plt.Save(4, 4, "errpoints.png")
+	plt.Save(4*vg.Inch, 4*vg.Inch, "errpoints.png")
 }
 ```
 
@@ -358,7 +358,7 @@ func main() {
 	p.Legend.Top = true
 	p.NominalX("One", "Two", "Three", "Four", "Five")
 
-	if err := p.Save(5, 3, "barchart.png"); err != nil {
+	if err := p.Save(5*vg.Inch, 3*vg.Inch, "barchart.png"); err != nil {
 		panic(err)
 	}
 }
@@ -422,7 +422,7 @@ func main() {
 	p.Y.Max = 100
 
 	// Save the plot to a PNG file.
-	if err := p.Save(4, 4, "functions.png"); err != nil {
+	if err := p.Save(4*vg.Inch, 4*vg.Inch, "functions.png"); err != nil {
 		panic(err)
 	}
 }
@@ -478,7 +478,7 @@ func main() {
 	p.Add(norm)
 
 	// Save the plot to a PNG file.
-	if err := p.Save(4, 4, "hist.png"); err != nil {
+	if err := p.Save(4*vg.Inch, 4*vg.Inch, "hist.png"); err != nil {
 		panic(err)
 	}
 }
@@ -552,7 +552,7 @@ func main() {
 	p.NominalX("Uniform\nDistribution", "Normal\nDistribution",
 		"Exponential\nDistribution")
 
-	if err := p.Save(3, 4, "boxplot.png"); err != nil {
+	if err := p.Save(3*vg.Inch, 4*vg.Inch, "boxplot.png"); err != nil {
 		panic(err)
 	}
 }
@@ -602,7 +602,7 @@ func main() {
 		panic(err)
 	}
 
-	if err := p.Save(3, 4, "boxplot.png"); err != nil {
+	if err := p.Save(3*vg.Inch, 4*vg.Inch, "boxplot.png"); err != nil {
 		panic(err)
 	}
 }
@@ -665,7 +665,7 @@ func main() {
 	p.NominalY("Uniform\nDistribution", "Normal\nDistribution",
 		"Exponential\nDistribution")
 
-	if err := p.Save(4, 3, "boxplot-horiz.png"); err != nil {
+	if err := p.Save(4*vg.Inch, 3*vg.Inch, "boxplot-horiz.png"); err != nil {
 		panic(err)
 	}
 }
@@ -725,7 +725,7 @@ func main() {
 	p.NominalX("Uniform\nDistribution", "Normal\nDistribution",
 		"Exponential\nDistribution")
 
-	if err := p.Save(3, 4, "quartile.png"); err != nil {
+	if err := p.Save(3*vg.Inch, 4*vg.Inch, "quartile.png"); err != nil {
 		panic(err)
 	}
 }
@@ -766,7 +766,7 @@ func main() {
 	bs.Color = color.RGBA{R: 196, B: 128, A: 255}
 	p.Add(bs)
 
-	if err := p.Save(4, 4, "bubble.png"); err != nil {
+	if err := p.Save(4*vg.Inch, 4*vg.Inch, "bubble.png"); err != nil {
 		panic(err)
 	}
 }
