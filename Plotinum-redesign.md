@@ -10,7 +10,7 @@ Currently Plotinum is divided into four packages: vg, plot, plotter, and plotuti
 
 Vg is a vector graphics drawing package.  It allows one to create vector graphics images that can be saved in a variety of different formats (currently: raster image formats supported by Go's image package, SVG via svgo, PDF via gopdf, and EPS).  With the exception of some small cleanups, vg will remain the same between Plotinum and gonum/plot.  Some possible cleanups are:
 
- * Change vg.Length to use constants for unit conversion as in Go's standard time packge, e.g., 5*vg.Inch instead of vg.Inches(5).
+ * ~~Change vg.Length to use constants for unit conversion as in Go's standard time packge, e.g., 5*vg.Inch instead of vg.Inches(5).~~
  * Better handling of negative Length values (see [issue 116](https://code.google.com/p/plotinum/issues/detail?id=116)).
  * Vgpdf (the PDF driver) doesn't automatically connect discontinuous paths, other drivers do (see [issue 128](https://code.google.com/p/plotinum/issues/detail?id=128)).
  * There are no tests!  Dan has some ideas for this.  See the discussion [here](https://groups.google.com/d/topic/plotinum-discuss/1QdyF_8PBww/discussion) and example code [there](https://code.google.com/p/biogo/source/browse/rings/vgtest_test.go?repo=graphics).
