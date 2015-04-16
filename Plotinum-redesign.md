@@ -45,7 +45,7 @@ DrawArea's API for clipping is also suboptimal.  On the surface, it would seem l
 
 A side note on clipping: Whatever API we settle on should make it more clear that data points should be clipped in data coordinates, not drawing coordinates.  If data points are clipped in drawing coordinates then subtle rounding errors can clip glyphs that would, in data coordinates, fall within range or the axes.  Clipping in drawing coordinates should only be done for decorations.
 
-Finally, DrawArea is a really terrible name.  If we go with vgdraw then this should be renamed to vgdraw.Canvas.  If we move this functionality into vg then it should be called vg.BoundedCanvas. 
+~~Finally, DrawArea is a really terrible name.  If we go with vgdraw then this should be renamed to vgdraw.Canvas.  If we move this functionality into vg then it should be called vg.BoundedCanvas.~~
 
 ## Axis
 
