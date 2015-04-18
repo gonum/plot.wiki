@@ -16,7 +16,7 @@ Before we begin creating our plotter, we need to decide on the format in which i
 
 Here it is:
 
-```
+```go
 // XYZer wraps the Len and XYZ methods.
 type XYZer interface {
 	// Len returns the number of x, y, z triples.
@@ -55,7 +55,7 @@ Our bubble plot plotter must be a Go type that implements the `Plotter` interfac
 
 We need to decide what we want the user to have the ability to configure.  For bubble plots, we would like the user to be able to chose the color of the bubbles, the minimum bubble radius, and the maximum bubble radius.  We also need to choose what information we would like to pre-compute on creation of the plotter.  We will need the minimum and maximum z values of the data.  Here is our bubble plot type:
 
-```
+```go
 // Bubbles implements the Plotter interface, drawing
 // a bubble plot of x, y, z triples where the z value
 // determines the radius of the bubble.
@@ -83,7 +83,7 @@ At this point, it is useful to discuss the `vg.Length` type; both the `MinRadius
 
 By the a convention of the plotter package, each plotter has a 'New' function that is used to create a new instance of the plotter from data.  Our 'New' function will copy the data, set the minimum and maximum radius fields and compute the minimum and maximum Z values:
 
-```
+```go
 // NewBubbles creates as new bubble plot plotter for
 // the given data, with a minimum and maximum
 // bubble radius.
@@ -111,14 +111,14 @@ The `Plotter` interface requires only a single method be implemented: the `Plot`
 
 This last point may need some further explanation.  One of the main jobs of a plot is to convert between coordinate systems: the coordinate system of the user's data and the coordinate system of the plot's data display area.  We will do this using the `Transforms` method of the `*Plot` type.  The `Transforms` method takes a `*draw.Canvas` as its parameter and returns two functions that transform from the data X and Y coordinate systems respectively (represented by the plot's X and Y axes) to the coordinate system of the draw area.  We will create these transforms using the following statement:
 
-```
+```go
 trX, trY := plt.Transforms(&c)
 ```
 
 We can now feed data values into `trX` and `trY` to transform them into locations on the `draw.Canvas`.  For example, if we give `trX` the minimum value on the X axis (`plt.X.Min`) then we will get back the minimum X location in the `draw.Canvas` (`c.Min.X`).  We will use these functions to locate the x,y points of our bubbles on the drawing surface.
 
 Here is our `Plot` method:
-```
+```go
 // Plot implements the Plot method of the plot.Plotter interface.
 func (bs *Bubbles) Plot(c draw.Canvas, plt *plot.Plot) {
 	trX, trY := plt.Transforms(&c)
@@ -169,8 +169,8 @@ func (bs *Bubbles) radius(z float64) vg.Length {
 
 Now, let's test it out with some data:
 
-```
-func Test_bubbles(t *testing.T) {
+```go
+func TestBubbles(t *testing.T) {
 	rand.Seed(int64(0))
 	n := 10
 	bubbleData := randomTriples(n)
@@ -226,7 +226,7 @@ One problem or annoyance you may have noticed is that we had to set the axis ran
 
 Let's implement this simple method for our bubble plots:
 
-```
+```go
 // XYValues implements the XYer interface, returning the
 // x and y values from an XYZer.
 type XYValues struct { XYZer }
@@ -249,7 +249,7 @@ func (bs *Bubbles) DataRange() (xmin, xmax, ymin, ymax float64) {
 ```
 
 Now, we can remove the following lines from our example:
-```
+```go
 	// Axis ranges that seem to include all bubbles.
 	p.X.Min = 0
 	p.X.Max = 15
@@ -273,7 +273,7 @@ Normalized data coordinates is a mouth-full, but it is quite simple; they are x 
 
 Now we are ready to implement the `GlyphBoxes` method:
 
-```
+```go
 // GlyphBoxes implements the GlyphBoxes method
 // of the plot.GlyphBoxer interface.
 func (bs *Bubbles) GlyphBoxes(plt *plot.Plot) []plot.GlyphBox {
@@ -303,7 +303,7 @@ func (bs *Bubbles) GlyphBoxes(plt *plot.Plot) []plot.GlyphBox {
 
 For debugging purposes, gonum/plot's plotter package has a special plotter that will draw red boxes showing all of the plot's glyph boxes.  We can use this plotter to ensure that our glyph boxes accurately represent each of our bubbles.  Simply add the following line to the `Test_bubbles` function on the line before the plot is saved:
 
-```
+```go
 p.Add(NewGlyphBoxes())
 ```
 
