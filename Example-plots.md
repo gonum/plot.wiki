@@ -5,7 +5,7 @@
 If the default style (color, dashes, and glyph shapes) work for you then the plotutil package makes creating line and points plots very easy:
 
 ![points_simple2.png](/gonum/plot/wiki/images/points_simple2.png)
-```
+```go
 package main
 
 import (
@@ -62,7 +62,7 @@ func randomPoints(n int) plotter.XYs {
 If you need more fine-grained control it is available too:
 
 ![points_1.png](/gonum/plot/wiki/images/points_1.png)
-```
+```go
 package main
 
 import (
@@ -153,7 +153,7 @@ You can override the Axis.Tick.Marker function to make your own custom tick mark
 
 ![points_commas.png](/gonum/plot/wiki/images/points_commas.png)
 
-```
+```go
 package main
 
 import (
@@ -245,7 +245,7 @@ func addCommas(s string) string {
 
 ![errpoints2.png](/gonum/plot/wiki/images/errpoints2.png)
 
-```
+```go
 package main
 
 import (
@@ -304,7 +304,7 @@ func main() {
 
 ![barchart3.png](/gonum/plot/wiki/images/barchart3.png)
 
-```
+```go
 package main
 
 import (
@@ -367,7 +367,7 @@ func main() {
 # Functions
 
 ![functions.png](/gonum/plot/wiki/images/functions.png)
-```
+```go
 package main
 
 import (
@@ -431,7 +431,7 @@ func main() {
 # Histograms
 
 ![hist.png](/gonum/plot/wiki/images/hist.png)
-```
+```go
 package main
 
 import (
@@ -499,7 +499,7 @@ func stdNorm(x float64) float64 {
 ## Vertical
 
 ![boxplot.png](/gonum/plot/wiki/images/boxplot.png)
-```
+```go
 package main
 
 import (
@@ -560,7 +560,7 @@ func main() {
 
 Or, the same plot using the plotutil package:
 
-```
+```go
 package main
 
 import (
@@ -611,7 +611,7 @@ func main() {
 ## Horizontal
 
 ![boxplot-horiz.png](/gonum/plot/wiki/images/boxplot-horiz.png)
-```
+```go
 package main
 
 import (
@@ -674,7 +674,7 @@ func main() {
 ## Quartile Plots
 
 ![quartile.png](/gonum/plot/wiki/images/quartile.png)
-```
+```go
 package main
 
 import (
@@ -734,7 +734,7 @@ func main() {
 # Bubble Plots
 
 ![bubble.png](/gonum/plot/wiki/images/bubble.png)
-```
+```go
 package main
 
 import (
