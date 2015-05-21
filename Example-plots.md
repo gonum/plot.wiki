@@ -14,6 +14,7 @@ import (
 	"github.com/gonum/plot"
 	"github.com/gonum/plot/plotter"
 	"github.com/gonum/plot/plotutil"
+	"github.com/gonum/plot/vg/draw"
 )
 
 func main() {
@@ -116,7 +117,7 @@ func main() {
 		panic(err)
 	}
 	lpLine.Color = color.RGBA{G: 255, A: 255}
-	lpPoints.Shape = plot.PyramidGlyph{}
+	lpPoints.Shape = draw.PyramidGlyph{}
 	lpPoints.Color = color.RGBA{R: 255, A: 255}
 
 	// Add the plotters to the plot, with a legend
