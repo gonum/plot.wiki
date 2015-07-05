@@ -14,7 +14,7 @@ import (
 	"github.com/gonum/plot"
 	"github.com/gonum/plot/plotter"
 	"github.com/gonum/plot/plotutil"
-	"github.com/gonum/plot/vg/draw"
+	"github.com/gonum/plot/vg"
 )
 
 func main() {
