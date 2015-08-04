@@ -30,7 +30,7 @@ func main() {
 
 	// Draw the plot to an in-memory image.
 	img := image.NewRGBA(image.Rect(0, 0, 3*dpi, 3*dpi))
-	c := vgimg.NewImage(img)
+	c := vgimg.NewWith(vgimg.UseImage(img))
 	p.Draw(draw.New(c))
 
 	// Same the image.
