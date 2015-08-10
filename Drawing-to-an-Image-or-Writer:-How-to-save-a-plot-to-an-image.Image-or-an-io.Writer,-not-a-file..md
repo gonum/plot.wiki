@@ -1,7 +1,7 @@
 `Plot.Save()` makes it easy to save a plot to a file. However, often one wants to plot directly to an `image.Image` or an `io.Writer`. This is possible. The trick is to create your own `draw.Canvas`. The following examples illustrate.
 
 ## Drawing to an image.Image
-```
+```go
 package main
 
 import (
@@ -48,7 +48,7 @@ func main() {
 ```
 
 ## Writing a plot to an io.Writer
-```
+```go
 package main
 
 import (
