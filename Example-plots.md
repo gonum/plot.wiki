@@ -163,6 +163,7 @@ import (
 	"github.com/gonum/plot"
 	"github.com/gonum/plot/plotter"
 	"github.com/gonum/plot/plotutil"
+	"github.com/gonum/plot/vg"
 )
 
 func main() {
@@ -176,9 +177,9 @@ func main() {
 	p.Title.Text = "Relabeling tick marks example"
 	p.X.Label.Text = "X"
 	p.Y.Label.Text = "Y"
-	// Use a custom tick marker function that computes the default
-	// tick marks and re-labels the major ticks with commas.
-	p.Y.Tick.Marker = commaTicks
+	// Use a custom tick marker interface implementation with the Ticks function,
+        // that computes the default tick marks and re-labels the major ticks with commas.
+	p.Y.Tick.Marker = commaTicks{}
 
 	err = plotutil.AddLinePoints(p,
 		"First", randomPoints(15),
@@ -208,10 +209,11 @@ func randomPoints(n int) plotter.XYs {
 	return pts
 }
 
-// CommaTicks computes the default tick marks, but inserts commas
+type commaTicks struct{}
+// Ticks computes the default tick marks, but inserts commas
 // into the labels for the major tick marks.
-func commaTicks(min, max float64) []plot.Tick {
-	tks := plot.DefaultTicks(min, max)
+func (commaTicks) Ticks(min, max float64) []plot.Tick {
+        tks := plot.DefaultTicks{}.Ticks(min, max)
 	for i, t := range tks {
 		if t.Label == "" { // Skip minor ticks, they are fine.
 			continue
