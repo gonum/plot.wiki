@@ -178,7 +178,7 @@ func main() {
 	p.X.Label.Text = "X"
 	p.Y.Label.Text = "Y"
 	// Use a custom tick marker interface implementation with the Ticks function,
-        // that computes the default tick marks and re-labels the major ticks with commas.
+	// that computes the default tick marks and re-labels the major ticks with commas.
 	p.Y.Tick.Marker = commaTicks{}
 
 	err = plotutil.AddLinePoints(p,
@@ -213,7 +213,7 @@ type commaTicks struct{}
 // Ticks computes the default tick marks, but inserts commas
 // into the labels for the major tick marks.
 func (commaTicks) Ticks(min, max float64) []plot.Tick {
-        tks := plot.DefaultTicks{}.Ticks(min, max)
+	tks := plot.DefaultTicks{}.Ticks(min, max)
 	for i, t := range tks {
 		if t.Label == "" { // Skip minor ticks, they are fine.
 			continue
