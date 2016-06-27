@@ -445,6 +445,7 @@ import (
 	"github.com/gonum/plot"
 	"github.com/gonum/plot/plotter"
 	"github.com/gonum/plot/vg"
+	"github.com/gonum/stat/distuv"
 )
 
 func main() {
@@ -475,7 +476,7 @@ func main() {
 	p.Add(h)
 
 	// The normal distribution function
-	norm := plotter.NewFunction(stdNorm)
+	norm := plotter.NewFunction(distuv.UnitNormal.Prob)
 	norm.Color = color.RGBA{R: 255, A: 255}
 	norm.Width = vg.Points(2)
 	p.Add(norm)
@@ -484,15 +485,6 @@ func main() {
 	if err := p.Save(4*vg.Inch, 4*vg.Inch, "hist.png"); err != nil {
 		panic(err)
 	}
-}
-
-// stdNorm returns the probability of drawing a
-// value from a standard normal distribution.
-func stdNorm(x float64) float64 {
-	const sigma = 1.0
-	const mu = 0.0
-	const root2π = 2.50662827459517818309
-	return 1.0 / (sigma * root2π) * math.Exp(-((x-mu)*(x-mu))/(2*sigma*sigma))
 }
 ```
 
