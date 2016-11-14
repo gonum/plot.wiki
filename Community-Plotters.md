@@ -2,6 +2,6 @@ The gonum/plot/plotter package comes with only a small set of Plotters. But anyo
 
 # Pie charts
 
- * [benoitmasson](https://github.com/benoitmasson/plotters/blob/master/piechart/examples/advanced.png)
+ * [benoitmasson](https://github.com/benoitmasson/plotters/tree/master/piechart)
 
   ![Pie chart](https://github.com/benoitmasson/plotters/blob/master/piechart/examples/advanced.png)
