@@ -77,7 +77,7 @@ type Bubbles struct {
 }
 ```
 
-At this point, it is useful to discuss the `vg.Length` type; both the `MinRadius` and `MaxRadius` fields have this type.  In short, `vg.Length` is used to represent lengths or distances for drawing without worrying about the conversion between different units.  In order to get a value of type `vg.Length` one must either specify the units (with `vg.Points()`, `vg.Inches()`, etc.) or explicitly coerce a float64 into a `vg.Length`, making it difficult to to mix units. More details are available in the documentation for gonum/plot's vector graphics library, [vg](https://go.pkgdoc.org/code.google.com/p/plotinum/vg).
+At this point, it is useful to discuss the `vg.Length` type; both the `MinRadius` and `MaxRadius` fields have this type.  In short, `vg.Length` is used to represent lengths or distances for drawing without worrying about the conversion between different units.  In order to get a value of type `vg.Length` one must either specify the units (with `vg.Points()`, `vg.Inches()`, etc.) or explicitly coerce a float64 into a `vg.Length`, making it difficult to mix units. More details are available in the documentation for gonum/plot's vector graphics library, [vg](https://go.pkgdoc.org/code.google.com/p/plotinum/vg).
 
 ## The New Function
 
