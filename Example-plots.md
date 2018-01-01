@@ -414,7 +414,7 @@ func main() {
 	p.Legend.Add("x^2", quad)
 	p.Legend.Add("2^x", exp)
 	p.Legend.Add("10*sin(x)+50", sin)
-	p.Legend.ThumbnailWidth = vg.Inches(0.5)
+	p.Legend.ThumbnailWidth = 0.5 * vg.Inch
 
 	// Set the axis ranges.  Unlike other data sets,
 	// functions don't set the axis ranges automatically
