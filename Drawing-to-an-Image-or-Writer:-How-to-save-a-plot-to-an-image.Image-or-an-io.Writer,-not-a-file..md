@@ -33,7 +33,7 @@ func main() {
 	c := vgimg.NewWith(vgimg.UseImage(img))
 	p.Draw(draw.New(c))
 
-	// Same the image.
+	// Save the image.
 	f, err := os.Create("test.png")
 	if err != nil {
 		panic(err)
