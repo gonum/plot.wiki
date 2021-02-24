@@ -494,7 +494,7 @@ func main() {
 
 ## Vertical
 
-![boxplot.png](/gonum/plot/wiki/images/boxplot.png)
+![boxplot.png](https://i.imgur.com/ki1x9lx.png)
 ```go
 package main
 
@@ -508,7 +508,7 @@ import (
 
 func main() {
 	// Get some data to display in our plot.
-	rand.Seed(int64(0))
+	rand.Seed(uint64(0))
 	n := 10
 	uniform := make(plotter.Values, n)
 	normal := make(plotter.Values, n)
@@ -520,24 +520,25 @@ func main() {
 	}
 
 	// Create the plot and set its title and axis label.
-	p, err := plot.New()
-	if err != nil {
-		panic(err)
-	}
+	p := plot.New()
+
 	p.Title.Text = "Box plots"
 	p.Y.Label.Text = "Values"
 
 	// Make boxes for our data and add them to the plot.
 	w := vg.Points(20)
 	b0, err := plotter.NewBoxPlot(w, 0, uniform)
+        b0.FillColor = color.RGBA{127, 188, 165, 1}
 	if err != nil {
 		panic(err)
 	}
 	b1, err := plotter.NewBoxPlot(w, 1, normal)
+        b1.FillColor = color.RGBA{127, 188, 165, 1}
 	if err != nil {
 		panic(err)
 	}
 	b2, err := plotter.NewBoxPlot(w, 2, expon)
+        b2.FillColor = color.RGBA{127, 188, 165, 1}
 	if err != nil {
 		panic(err)
 	}
