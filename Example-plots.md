@@ -83,10 +83,8 @@ func main() {
 
 	// Create a new plot, set its title and
 	// axis labels.
-	p, err := plot.New()
-	if err != nil {
-		panic(err)
-	}
+	p := plot.New()
+
 	p.Title.Text = "Points Example"
 	p.X.Label.Text = "X"
 	p.Y.Label.Text = "Y"
@@ -167,10 +165,7 @@ import (
 func main() {
 	rand.Seed(int64(0))
 
-	p, err := plot.New()
-	if err != nil {
-		panic(err)
-	}
+	p := plot.New()
 
 	p.Title.Text = "Relabeling tick marks example"
 	p.X.Label.Text = "X"
@@ -179,7 +174,7 @@ func main() {
 	// that computes the default tick marks and re-labels the major ticks with commas.
 	p.Y.Tick.Marker = commaTicks{}
 
-	err = plotutil.AddLinePoints(p,
+	err := plotutil.AddLinePoints(p,
 		"First", randomPoints(15),
 		"Second", randomPoints(15),
 		"Third", randomPoints(15))
@@ -320,10 +315,8 @@ func main() {
 	groupB := plotter.Values{25, 32, 34, 20, 25}
 	groupC := plotter.Values{12, 28, 15, 21, 8}
 
-	p, err := plot.New()
-	if err != nil {
-		panic(err)
-	}
+	p := plot.New()
+
 	p.Title.Text = "Bar chart"
 	p.Y.Label.Text = "Heights"
 
@@ -381,10 +374,8 @@ import (
 )
 
 func main() {
-	p, err := plot.New()
-	if err != nil {
-		panic(err)
-	}
+	p := plot.New()
+
 	p.Title.Text = "Functions"
 	p.X.Label.Text = "X"
 	p.Y.Label.Text = "Y"
@@ -456,10 +447,8 @@ func main() {
 	}
 
 	// Make a plot and set its title.
-	p, err := plot.New()
-	if err != nil {
-		panic(err)
-	}
+	p := plot.New()
+
 	p.Title.Text = "Histogram"
 
 	// Create a histogram of our values drawn
@@ -580,15 +569,13 @@ func main() {
 	}
 
 	// Create the plot and set its title and axis label.
-	p, err := plot.New()
-	if err != nil {
-		panic(err)
-	}
+	p := plot.New()
+
 	p.Title.Text = "Box plots"
 	p.Y.Label.Text = "Values"
 
 	// Make boxes for our data and add them to the plot.
-	err = plotutil.AddBoxPlots(p, vg.Points(20),
+	err := plotutil.AddBoxPlots(p, vg.Points(20),
 		"Uniform\nDistribution", uniform,
 		"Normal\nDistribution", normal,
 		"Exponential\nDistribution", expon)
@@ -630,10 +617,8 @@ func main() {
 	}
 
 	// Create the plot and set its title and axis label.
-	p, err := plot.New()
-	if err != nil {
-		panic(err)
-	}
+	p := plot.New()
+
 	p.Title.Text = "Horizontal box plots"
 	p.X.Label.Text = "Values"
 
@@ -692,10 +677,8 @@ func main() {
 	}
 
 	// Create the plot and set its title and axis label.
-	p, err := plot.New()
-	if err != nil {
-		panic(err)
-	}
+	p := plot.New()
+
 	p.Title.Text = "Quartile plots"
 	p.Y.Label.Text = "Values"
 
@@ -745,10 +728,8 @@ func main() {
 	n := 10
 	bubbleData := randomTriples(n)
 
-	p, err := plot.New()
-	if err != nil {
-		panic(err)
-	}
+	p := plot.New()
+	
 	p.Title.Text = "Bubbles"
 	p.X.Label.Text = "X"
 	p.Y.Label.Text = "Y"
