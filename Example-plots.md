@@ -734,7 +734,7 @@ func main() {
 	p.X.Label.Text = "X"
 	p.Y.Label.Text = "Y"
 
-	bs, err := plotter.NewBubbles(bubbleData, vg.Points(1), vg.Points(20))
+	bs, err := plotter.NewScatter(bubbleData)
 	if err != nil {
 		panic(err)
 	}
