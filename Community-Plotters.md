@@ -13,3 +13,9 @@ The gonum/plot/plotter package comes with only a small set of Plotters. But anyo
   ![OHLC](https://github.com/pplcc/plotext/raw/master/examples/ohlcbars/ohlcbars.png)
 
   ![Candlesticks and Volume Bars](https://github.com/pplcc/plotext/raw/master/examples/align/align.png)
+
+# Spike trains for SNN studies
+
+ * [chmikes](https://github.com/chmikes/plots)
+
+  ![Spike train plots](https://github.com/chmikes/plots/images/poissonSpikePlot.png"
