@@ -18,4 +18,4 @@ The gonum/plot/plotter package comes with only a small set of Plotters. But anyo
 
  * [chmikes](https://github.com/chmikes/plots)
 
-  ![Spike train plots](https://github.com/chmikes/plots/images/poissonSpikePlot.png)
+  ![Spike train plots](https://github.com/chmike/plots/raw/master/images/poissonSpikePlot.png)
